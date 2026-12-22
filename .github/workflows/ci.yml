@@ -16,8 +16,6 @@ jobs:
     timeout-minutes: 20
     permissions:
       contents: read
-    outputs:
-      version: ${{ steps.version.outputs.version }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -39,10 +37,10 @@ jobs:
       - name: Test sign-in and disk reports with local fixtures
         run: /bin/zsh tests/test.sh
 
-      - name: Build app and source archives
+      - name: Build ad hoc test archives
         run: python3 scripts/release.py src dist
 
-      - name: Verify release files and test installation
+      - name: Verify ad hoc archives and test installation
         shell: bash
         env:
           VERSION: ${{ steps.version.outputs.version }}
@@ -53,11 +51,11 @@ jobs:
           (cd dist && shasum -a 256 -c "$file.zip.sha256")
           /bin/bash tests/install.sh "$PWD/dist/$file.zip"
 
-      - name: Upload verified archives for main and release tags
+      - name: Retain ad hoc test archives for two days
         if: github.repository == 'dimensi/mesto' && github.event_name == 'push' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v'))
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: release-files
+          name: Mesto-${{ steps.version.outputs.version }}-ad-hoc-test-only
           retention-days: 2
           if-no-files-found: error
           compression-level: 0
@@ -65,33 +63,3 @@ jobs:
             dist/Mesto-${{ steps.version.outputs.version }}.zip
             dist/Mesto-${{ steps.version.outputs.version }}-source.zip
             dist/Mesto-${{ steps.version.outputs.version }}.zip.sha256
-
-  release:
-    name: Publish GitHub release
-    needs: check
-    if: github.repository == 'dimensi/mesto' && github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    permissions:
-      contents: write
-    steps:
-      # No checkout and no project code runs with write access.
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          name: release-files
-          path: dist
-
-      - name: Publish the exact files checked above
-        shell: bash
-        working-directory: dist
-        env:
-          GH_TOKEN: ${{ github.token }}
-          VERSION: ${{ needs.check.outputs.version }}
-        run: |
-          set -euo pipefail
-          [[ "$GITHUB_REF_NAME" == "v$VERSION" ]]
-          file="Mesto-$VERSION"
-          sha256sum -c "$file.zip.sha256"
-          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" \
-            --verify-tag --generate-notes --title "Место $VERSION" \
-            "$file.zip" "$file-source.zip" "$file.zip.sha256"

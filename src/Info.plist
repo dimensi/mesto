@@ -6,8 +6,8 @@
 <key>CFBundleName</key><string>Место</string>
 <key>CFBundleDisplayName</key><string>Место</string>
 <key>CFBundleIconFile</key><string>Mesto</string>
-<key>CFBundleShortVersionString</key><string>1.2</string>
-<key>CFBundleVersion</key><string>3</string>
+<key>CFBundleShortVersionString</key><string>1.2.1</string>
+<key>CFBundleVersion</key><string>4</string>
 <key>CFBundleDevelopmentRegion</key><string>ru</string>
 <key>CFBundlePackageType</key><string>APPL</string>
 <key>LSMinimumSystemVersion</key><string>13.0</string>

@@ -1,0 +1,43 @@
+name: Mesto
+options:
+  deploymentTarget:
+    macOS: "13.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    CLANG_ENABLE_OBJC_ARC: YES
+    ARCHS: "arm64 x86_64"
+    ONLY_ACTIVE_ARCH: NO
+    DEBUG_INFORMATION_FORMAT: dwarf
+    GCC_GENERATE_DEBUGGING_SYMBOLS: NO
+    GCC_OPTIMIZATION_LEVEL: s
+    CODE_SIGN_STYLE: Automatic
+    CODE_SIGN_IDENTITY: "-"
+    ENABLE_HARDENED_RUNTIME: YES
+    ENABLE_APP_SANDBOX: NO
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+    GENERATE_INFOPLIST_FILE: NO
+    MACOSX_DEPLOYMENT_TARGET: "13.0"
+    OTHER_CODE_SIGN_FLAGS: "--timestamp=none"
+targets:
+  Mesto:
+    type: application
+    platform: macOS
+    deploymentTarget: "13.0"
+    settings:
+      base:
+        INFOPLIST_FILE: src/Info.plist
+        PRODUCT_BUNDLE_IDENTIFIER: local.mesto.diskreport
+        PRODUCT_NAME: Место
+        EXECUTABLE_NAME: Mesto
+        SKIP_INSTALL: NO
+        INSTALL_PATH: /Applications
+    sources:
+      - path: src
+        excludes: [Icon.m, Info.plist]
+    dependencies:
+      - sdk: Cocoa.framework
+      - sdk: Security.framework
+    scheme:
+      archive:
+        config: Release
