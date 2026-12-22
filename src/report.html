@@ -1,0 +1,249 @@
+<!doctype html><html lang="ru"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Место · дисковый отчёт</title>
+<style>
+:root{color-scheme:light dark;--bg:#fff;--ink:#162f31;--muted:#556968;--border:#dce6e3;--light:#f0f6f4;--blue:#006959;--red:#ad4108;--good:#00705e;--free:#dfe6ee;--track:#e8eef4;--bar:#62a69a}
+@media(prefers-color-scheme:dark){:root{--bg:#171a20;--ink:#f1f4fb;--muted:#a8b6cb;--border:#343e4d;--light:#222b38;--blue:#79d3bd;--good:#61dac5;--red:#ffab77;--free:#475463;--track:#2e3744;--bar:#50ad99}}
+*{box-sizing:border-box}body{font:15px/1.45 -apple-system,BlinkMacSystemFont,system-ui,sans-serif;color:var(--ink);background:var(--bg);max-width:1100px;margin:0 auto;padding:38px 40px 80px;font-variant-numeric:tabular-nums;scrollbar-color:var(--muted) var(--bg)}
+::selection{background:#c2dfff;color:#162138}h1,h2,p{margin:0}h1{font-size:29px;letter-spacing:-.025em}h2{font-size:20px;letter-spacing:-.015em}small,.muted,summary,p{color:var(--muted);font-size:13px}header,.line,nav,.head,.legend{display:flex;align-items:center;flex-wrap:wrap;gap:10px}header,.line,.head{justify-content:space-between}
+.line{margin:24px 0 8px;align-items:baseline}.line b{font-size:19px}.line span{color:var(--muted)}
+#strip{display:flex;gap:2px;overflow:hidden;border-radius:6px;height:26px;background:var(--bg)}
+#strip i{min-width:1px}.legend{margin:11px 0 26px;gap:6px 18px;font-size:13px;color:var(--muted)}.legend i,.dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:7px}
+nav{border-bottom:1px solid var(--border);gap:22px;margin-bottom:20px}
+button,input,select{font:inherit;color:inherit}button{border:0;background:none;padding:0;cursor:pointer;text-align:left}nav button{font-weight:550;color:var(--muted);padding:10px 0;border-bottom:3px solid transparent}nav button[aria-pressed=true]{color:var(--blue);border-color:currentColor}
+input,select{background:var(--bg);border:1px solid var(--border);padding:6px 9px;border-radius:7px;max-width:100%;font-size:14px;caret-color:var(--blue)}input{width:260px}::placeholder{color:var(--muted)}button:hover,summary:hover{color:var(--blue)}:focus-visible{outline:3px solid var(--blue);outline-offset:3px}summary{cursor:pointer}label{display:flex;align-items:center;gap:9px;font-size:13px;color:var(--muted);flex-wrap:wrap}
+#note{margin:7px 0 14px}#note:empty{display:none}
+table{border-collapse:collapse;width:100%;table-layout:fixed}td,th{text-align:right;padding:11px 10px;vertical-align:middle;border-bottom:1px solid var(--border);white-space:nowrap}th[colspan]{white-space:normal}th{font-size:12px;font-weight:550;color:var(--muted);background:var(--light)}td:first-child,th:first-child{text-align:left;width:56%;white-space:normal;overflow-wrap:anywhere}td:first-child{font-weight:560}td small{display:block;font-size:12px;font-weight:400;margin-top:2px}tr:hover td{background:var(--light)}td:nth-child(2){width:18%}td:nth-child(3),td:nth-child(4),th:nth-child(3),th:nth-child(4){width:14%}
+.track{background:var(--track);height:6px;display:block;border-radius:4px;overflow:hidden}.track i{height:100%;display:block;background:var(--bar);border-radius:4px}.up{color:var(--red)}.down{color:var(--good)}
+#crumb{display:flex;align-items:center;gap:10px;flex-wrap:wrap;color:var(--blue);padding:0 0 10px}#crumb:empty{display:none}
+#rows button{color:var(--blue);max-width:100%;overflow-wrap:anywhere}
+details{border-bottom:1px solid var(--border);padding:14px 0}details p{max-width:82ch;margin:8px 0}code{color:var(--ink);overflow-wrap:anywhere}
+footer{margin-top:22px}#totals{margin:12px 0 20px}#totals strong{color:var(--ink)}
+@media(max-width:750px){body{padding:18px 14px 40px;font-size:14px}h1{font-size:23px}nav{gap:4px 15px}nav button{padding:6px 0}td,th{padding:10px 4px}td:nth-child(2),th:nth-child(2){display:none}td:first-child,th:first-child{width:52%}td:nth-child(3),td:nth-child(4),th:nth-child(3),th:nth-child(4){width:24%;font-size:12px}.line{gap:2px}.line b{font-size:17px}small,td small{font-size:11px}input{width:100%}}
+body{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;max-width:1090px}
+#brand{display:flex;align-items:center;gap:12px}#mark{border-radius:13px;display:flex;align-items:center;justify-content:center;width:44px;height:44px;background:#006959}
+#mark i{background:#a7eed5;width:5px;border-radius:4px;margin:2px;height:17px}#mark i:first-child{height:10px}#mark i:last-child{height:25px}
+#brand p{margin-top:-2px}#brand h1{font-size:21px;letter-spacing:-.6px}
+header{margin-bottom:26px}#summary{background:var(--light);padding:22px 24px 18px;border-radius:18px;margin-bottom:22px}
+.line{margin:0 0 16px;align-items:end}#free{font-size:clamp(26px,4.1vw,42px);letter-spacing:-.045em;line-height:1.12}#used{font-size:14px}#delta{margin-top:5px}
+#strip{height:17px;background:var(--light);gap:3px}.legend{margin:12px 0 0;font-size:12px;gap:5px 15px}
+#note{max-width:88ch;line-height:1.55}#note:empty{display:none}
+td,th{font-size:14px}th{font-size:12px}td small{font-size:12px}
+button{transition:color .12s}#crumb{font-weight:530}#rows button{text-align:left}
+th[colspan]{padding-top:15px;padding-bottom:15px}
+#scope{font-size:12px;line-height:1.6;padding:12px 0 0}footer details p{margin-top:8px}
+@media(max-width:750px){#summary{padding:17px 14px}nav{gap:4px 14px}nav button{font-size:14px}#query{width:100%}td:first-child,th:first-child{width:48%}td:nth-child(n+3),th:nth-child(n+3){width:26%;font-size:11px}#compare{max-width:220px}}
+#assistant textarea{display:block;width:100%;height:345px;resize:vertical;background:var(--light);border:1px solid var(--border);border-radius:10px;padding:15px;color:var(--ink);font:14px/1.6 -apple-system,BlinkMacSystemFont,Arial,sans-serif}
+#copyPrompt{background:var(--blue);color:var(--bg);font-weight:600;border-radius:9px;padding:10px 16px;margin:12px 10px 0 0}
+#copyStatus{font-size:13px;color:var(--muted)}[hidden]{display:none!important}
+nav{gap:4px 19px}#assistant p{margin-top:14px}
+
+#result{padding:18px 22px;border-radius:15px;background:var(--light);margin-bottom:20px}
+#result h2{font-size:16px;color:var(--blue);overflow-wrap:anywhere}
+#analysis{white-space:pre-wrap;overflow-wrap:anywhere;margin:14px 0;max-width:90ch;font-size:15px;line-height:1.6;color:var(--ink)}
+#result a{font-size:13px;color:var(--blue);text-underline-offset:3px}
+#result .head{align-items:baseline}
+#result.problem h2{color:var(--red)}
+#toggleAnswer{font-size:13px;color:var(--blue)}
+#usage{padding-top:10px;border-top:1px solid var(--border);margin-bottom:4px}
+#answerNote{display:block}
+@media print{#toggleAnswer,#result a{display:none}#analysis[hidden]{display:block!important}}
+</style>
+<header><div id="brand"><div id="mark" aria-hidden="true"><i></i><i></i><i></i></div><div><h1>Место</h1><p id="stamp"></p></div></div>
+<label id="comparison">Сравнить с <select id="compare"></select></label></header>
+<section id="summary" aria-label="Свободное место">
+<div class="line"><div><b id="free"></b><p id="delta"></p></div><span id="used"></span></div>
+<div id="strip" aria-hidden="true"></div><div class="legend" id="legend"></div></section>
+<section id="result" hidden aria-labelledby="answerTitle">
+<div class="head"><h2 id="answerTitle">Разбор ChatGPT</h2>
+<button type="button" id="toggleAnswer" hidden aria-expanded="true" aria-controls="analysis">Свернуть</button>
+<a href="https://chatgpt.com/settings/usage" target="_blank" rel="noopener noreferrer">Управлять лимитами ↗</a></div>
+<p id="analysis"></p><p id="usage" hidden></p>
+<small id="answerNote">Разбор относится к последнему замеру. Проверьте рекомендации перед очисткой. Ничего не удалено.</small>
+</section>
+<nav aria-label="Разделы отчёта"></nav>
+<div class="head"><h2 id="title"></h2><input id="q" type="search" placeholder="Поиск по путям и приложениям" aria-label="Поиск по путям и приложениям"></div>
+<p id="note"></p><div id="crumb"></div>
+<section id="assistant" hidden><textarea id="prompt" aria-label="Запрос для ИИ" readonly></textarea><button id="copyPrompt">Скопировать запрос</button><span role="status" id="copyStatus"></span>
+<p>Сводка составлена на Mac. В ней есть размеры и названия категорий. Пути, имена и содержимое файлов в неё не входят. Можно скопировать текст в любой чат. Само приложение отправляет его в OpenAI только по вашей команде или при включённом авторазборе. Каждый разбор расходует лимит подписки ChatGPT.</p></section>
+<table><thead><tr><th id="what">Категория</th><th></th><th id="amount">Размер</th><th id="diff">Разница</th></tr></thead><tbody id="rows"></tbody></table>
+<p id="scope"></p>
+<footer>
+<details><summary>Почему сумма папок отличается от занятого места?</summary>
+<p id="method"></p>
+<p>Место на диске измеряется в десятичных ГБ. В таблице папка включает все свои подпапки. На APFS копии файлов могут использовать одни и те же блоки. Удаление папки не гарантирует высвобождения её полного размера.</p>
+<p>Сканер обходит том данных без перехода на другие тома и без раскрытия символьных ссылок. Он учитывает жёсткие ссылки один раз. Для файлов от 512 КиБ сканер оценивает повторы с полным совпадением общих блоков. Часть общих блоков, закрытые пути и изменения во время обхода могут остаться без точной разбивки.</p>
+</details>
+<details><summary>Как обновить данные и где хранится история?</summary>
+<p>Откройте «Место» и нажмите «Новый замер». Для автоматического обновления включите ежедневный замер в приложении. Уже открытую вкладку можно перезагрузить.</p>
+<p>История, этот отчёт и сохранённые ответы ChatGPT находятся на вашем Mac в <code>~/Library/Application Support/Mesto Local</code>. В отчёте видны до 60 последних замеров, пути и названия крупных файлов. Делитесь только исходным архивом приложения.</p>
+</details>
+</footer>
+<script>
+'use strict';
+const historyRows=/*DATA*/;
+const $=s=>document.querySelector(s), now=historyRows.at(-1), v=now.v;
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const fmt=(n,sign=false)=>{
+ if(!Number.isFinite(n))return '—';
+ const x=Math.abs(n),unit=x>=1e9?1e9:1e6;
+ return (n<0?'−':n>0&&sign?'+':'')+(x===0?'0':x<1e6?'<1 МБ':(x/unit).toLocaleString('ru-RU',{maximumFractionDigits:unit===1e9?2:1})+(unit===1e9?' ГБ':' МБ'));
+};
+const dt=s=>s.slice(8,10)+'.'+s.slice(5,7)+'.'+s.slice(0,4)+' · '+s.slice(11);
+const read=(s,k)=>!s?undefined:k.startsWith('@')?s.v[k.slice(1)]:s.d[k]??s.m[k];
+const diff=(a,b)=>Number.isFinite(a)&&Number.isFinite(b)?a-b:NaN;
+const cls=n=>!n?'muted':n>0?'up':'down';
+const tabs=['Обзор','Изменения','Папки','ИИ и кэши','История','Запрос для ИИ'];
+let view=0,folder='~',past=historyRows.at(-2);
+const C='~/Library/Caches/', A='~/Library/Application Support/';
+const ai=[['ChatGPT · приложение','/Applications/ChatGPT.app'],['ChatGPT · кэш',C+'com.openai.chat'],['ChatGPT · данные',A+'com.openai.chat'],['Codex · кэш',C+'Codex'],['Codex · обновления',C+'com.openai.codex'],['Codex · данные',A+'Codex'],['Codex · история и инструменты','~/.codex'],['Codex · сессии','~/.codex/sessions'],['Codex · архив','~/.codex/archived_sessions'],['Codex · рабочие копии','~/.codex/worktrees'],['Codex · задачи','~/Documents/Codex'],['OpenCode','~/.local/share/opencode'],['OpenCode · рабочие копии','~/.local/share/opencode/worktree'],['Claude Code','~/.claude'],['Claude',A+'Claude'],['Cursor',A+'Cursor'],['Cursor · расширения','~/.cursor'],['Ollama','~/.ollama'],['Модели Hugging Face','~/.cache/huggingface'],['LM Studio','~/.lmstudio'],['Кэши в домашней папке','~/.cache'],['Кэши программ','~/Library/Caches'],['Chrome · кэш',C+'Google/Chrome'],['Python · uv','~/.cache/uv'],['Go · сборки',C+'go-build'],['npm','~/.npm'],['Браузеры Playwright',C+'ms-playwright'],['Профили Playwright',C+'ms-playwright-mcp']];
+const labels=Object.fromEntries([...ai.map(([l,k])=>[k,l]),...Object.entries({'~/Downloads':'Загрузки','~/Documents':'Документы','~/Desktop':'Рабочий стол','~/Pictures':'Изображения','~/Movies':'Фильмы','~/Music':'Музыка','~/Library/Developer/Xcode/DerivedData':'Сборки Xcode','~/Library/Developer/CoreSimulator':'Симуляторы','~/Library/Containers/com.docker.docker':'Docker','~/Library/Application Support':'Данные приложений','~/Library/Developer':'Инструменты разработчика','~/projects':'Проекты','~/.Trash':'Корзина','@VM':'Подкачка macOS','@System':'macOS','@Data':'Том данных','@Preboot':'Загрузка','@Recovery':'Восстановление','@Update':'Обновления','/Applications':'Программы','/Users':'Пользователи','/private':'Временные и служебные файлы','~':'Домашняя папка','/':'Том Data'})]);
+const all=s=>s?Object.keys({...s.d,...s.m}):[],keys=all(now);
+const parent=k=>k==='~'?'/Users':k.slice(0,k.lastIndexOf('/'))||'/';
+const parents=new Set(keys.filter(k=>k!=='/').map(parent));
+const label=k=>labels[k]||(k.endsWith('/Docker.raw')?'Docker · виртуальный диск':k.split('/').at(-1));
+const children=p=>keys.filter(k=>k!==p&&parent(k)===p).sort((x,y)=>read(now,y)-read(now,x));
+const color=['#158471','#607cc0','#c7784b','#9789bc','var(--free)'];
+function allocation(s){
+ if(!s)return [];
+ const x=s.v,used=x.total-x.free;
+ if(x.fallback)return [['Занято','',used],['Свободно','',x.free]];
+ const os=x.System+x.Recovery+x.Preboot+x.Update;
+ return [['Данные','@Data',x.Data],['macOS и загрузка','',os],['Подкачка','@VM',x.VM],['Прочее в контейнере','',used-x.Data-os-x.VM],['Свободно','',x.free]];
+}
+const groups=allocation(now);
+$('#stamp').textContent='Замер '+dt(now.t);
+$('#free').textContent=fmt(v.free)+' свободно';
+$('#used').textContent='Занято '+fmt(v.total-v.free)+' из '+fmt(v.total);
+$('#strip').innerHTML=groups.map(([,k,n],i)=>n>0?'<i style="flex:'+n+';background:'+(i===groups.length-1?color[4]:color[i])+'"></i>':'').join('');
+$('#legend').innerHTML=groups.map(([l,k,n],i)=>n>0&&i<groups.length-1?'<span><i style="background:'+color[i]+'"></i>'+l+' '+fmt(n)+'</span>':'').join('');
+$('#method').textContent=(v.fallback?'Для общей ёмкости использован резервный замер файловой системы.':'Источник общей ёмкости и свободного места — APFS. Том данных занимает '+fmt(v.Data)+'.')+' Сумма по папкам тома — '+fmt(now.d['/'])+'. Среди них найдено повторно учтённых общих блоков на '+fmt(now.shared)+'.';
+$('#scope').textContent='Обход занял '+now.elapsed+' с. Отказов в доступе — '+now.denied+', других пропусков — '+now.missed+'. Сохранены папки от 48 МБ до 10-го уровня, отдельные каталоги меньшего размера и файлы от 250 МБ. Прочерк означает, что сравнимых данных нет.';
+$('#comparison').hidden=!past;
+$('#comparison').style.display=past?'flex':'none';
+$('#compare').innerHTML=historyRows.slice(0,-1).map((s,i)=>'<option value="'+i+'">'+esc(dt(s.t))+'</option>').reverse().join('');
+$('nav').innerHTML=tabs.map((t,i)=>'<button data-tab="'+i+'">'+t+'</button>').join('');
+function go(i,p){view=i;if(p)folder=p;$('#q').value='';show()}
+$('#copyPrompt').onclick=async()=>{
+ const field=$('#prompt'),value=field.value;
+ field.focus();field.select();
+ try{await navigator.clipboard.writeText(value);$('#copyStatus').textContent='Скопировано';}
+ catch{field.focus();field.select();$('#copyStatus').textContent='Нажмите ⌘C, чтобы скопировать';}
+};
+function formatUsage(usage){
+ if(!usage)return '';
+ const count=n=>Number.isSafeInteger(n)&&n>=0?n.toLocaleString('ru-RU',{useGrouping:true}):'';
+ const input=count(usage.input_tokens),output=count(usage.output_tokens),total=count(usage.total_tokens);
+ const reasoning=count(usage.reasoning_tokens);
+ const parts=[];
+ if(!input||!output){if(total)parts.push('всего '+total)}
+ if(input)parts.push('на входе '+input);
+ if(output)parts.push('на выходе '+output+(reasoning?', из них на рассуждение '+reasoning:''));
+ else if(reasoning)parts.push('на рассуждение '+reasoning);
+ return parts.length?'Токены · '+parts.join(' · '):'';
+}
+if(now.review?.answer||now.review?.problem){
+ $('#result').hidden=false;
+ $('#analysis').textContent=now.review.answer||now.review.problem;
+ if(now.review.answer){
+  const {model,effort,usage}=now.review;
+  const name=model==='gpt-6.1-terra'?'GPT-6.1 Terra':model==='gpt-6-luna'?'GPT-6 Luna':model;
+  if(name)$('#answerTitle').textContent+=' · '+name;
+  if(effort==='high')$('#answerTitle').textContent+=' · высокий уровень рассуждения';
+  const cost=formatUsage(usage);
+  if(cost){$('#usage').textContent=cost;$('#usage').hidden=false}
+  const toggle=$('#toggleAnswer');
+  toggle.hidden=false;
+  toggle.onclick=()=>{
+   const el=$('#analysis');el.hidden=!el.hidden;
+   toggle.setAttribute('aria-expanded',String(!el.hidden));
+   toggle.textContent=el.hidden?'Показать разбор':'Свернуть';
+  };
+ }else{
+  $('#result').classList.add('problem');
+  $('#answerTitle').textContent='Разбор недоступен · замер сохранён';
+  $('#answerNote').textContent='В «Месте» нажмите «Разобрать последний замер», чтобы повторить запрос без нового обхода диска.';
+ }
+}
+function show(){
+ const q=$('#q').value.trim().toLowerCase(),mode=q?6:view;
+ $('#assistant').hidden=mode!==5;$('table').hidden=mode===5;$('#scope').hidden=mode===5;
+ $('#copyStatus').textContent='';
+ const change=diff(v.free,past?.v.free);
+ $('#delta').textContent=past?'С '+dt(past.t)+' свободного места '+fmt(change,true):'Первый замер. Следующий покажет, что изменилось.';
+ $('#delta').className=cls(-change);
+ document.querySelectorAll('nav [data-tab]').forEach((e,i)=>e.setAttribute('aria-pressed',i===mode));
+ const crumbs=$('#crumb');crumbs.replaceChildren();
+ $('#what').textContent=['Категория','Папка или том','Содержимое','Расположение','Время','','Расположение'][mode];
+ $('#amount').textContent=mode===4?'Свободно':'Размер';
+ $('#diff').textContent=mode===4?'За период':'Разница';
+ let items=[],note='',empty='Ничего не найдено.',title=['Что занимает место','Что изменилось','Папки','ИИ и кэши','История замеров','Запрос для ИИ','Результаты поиска'][mode];
+ const add=(l,k,n=read(now,k),prev=read(past,k),sub=k.startsWith('@')?'':k)=>items.push({l,k,n,delta:diff(n,prev),sub});
+ const pathitem=k=>add(label(k),k);
+ const section=l=>items.push({section:l});
+ const sorted=ls=>ls.sort((x,y)=>read(now,y)-read(now,x));
+ if(mode===0){
+  children('/').filter(k=>read(now,k)>1e6).forEach(pathitem);
+  const prev=allocation(past);
+  groups.slice(1,-1).forEach(([l,k,n],i)=>{if(n>0)add(l,k,n,prev[i+1]?.[2])});
+  const detail=sorted(Object.keys(labels).filter(k=>k.startsWith('~/')&&read(now,k)>48e6));
+  if(detail.length){section('Внутри домашней папки · уже учтено выше');detail.slice(0,14).forEach(pathitem)}
+  const big=sorted(Object.keys(now.m));
+  if(big.length){section('Крупные файлы и виртуальные диски · уже учтено выше');big.slice(0,12).forEach(pathitem)}
+  note='Откройте название папки, чтобы посмотреть её содержимое. Данные закрытых папок и общие блоки APFS могут влиять на сумму строк.';
+ } else if(mode===1){
+  if(!past){note='Здесь появится сравнение после второго замера.';empty='Запустите ещё один замер в приложении.'}
+  else{
+   const pool=[...keys,'@VM','@System','@Preboot','@Recovery','@Update'].filter(k=>!['/','/Users','~','~/Library'].includes(k));
+   const changes=pool.map(k=>[k,diff(read(now,k),read(past,k))]).filter(([,n])=>Math.abs(n)>=1e6).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1]));
+   const selected=[];
+   for(const [k,n] of changes){
+    if(changes.some(([j,m])=>j.startsWith(k+'/')&&m/n>.68))continue;
+    if(selected.some(j=>j.startsWith(k+'/')||k.startsWith(j+'/')))continue;
+    selected.push(k);if(selected.length>=80)break;
+   }
+   selected.forEach(pathitem);
+   const only=(a,b)=>{const xs=all(a).filter(k=>read(a,k)>48e6&&!Number.isFinite(read(b,k)));return xs.filter(k=>!xs.some(j=>k.startsWith(j+'/'))).sort((x,y)=>read(a,y)-read(a,x)).slice(0,25)};
+   const fresh=only(now,past),gone=only(past,now);
+   if(fresh.length){section('Впервые в списке · прежний размер неизвестен');fresh.forEach(pathitem)}
+   if(gone.length){section('Вышли из списка · указан прежний размер');gone.forEach(k=>add(label(k),k,read(past,k),NaN))}
+   note='Изменения от 1 МБ. Вход и выход из списка могут быть связаны с порогом размера или правами доступа.'+(past.denied!==now.denied?' Число отказов в доступе изменилось.':'');
+   empty='Заметных изменений между этими замерами нет.';
+  }
+ } else if(mode===2){
+  let chain=[folder];
+  while(chain[0]!=='/')chain.unshift(parent(chain[0]));
+  for(const p of chain){const b=document.createElement('button');b.textContent=p==='/'?'Data':p==='~'?'Домой':p.split('/').at(-1);b.onclick=()=>go(2,p);if(crumbs.childNodes.length)crumbs.append('›');crumbs.append(b)}
+  children(folder).forEach(pathitem);title=folder+' · '+fmt(read(now,folder));note='Подпапки и крупные файлы входят в размер родительской папки.';
+  empty='Нет вложенных папок или файлов выше порога замера.';
+ } else if(mode===3){
+  const picks=ai.filter(([,k])=>Number.isFinite(read(now,k))).sort((a,b)=>read(now,b[1])-read(now,a[1]));
+  picks.forEach(([l,k])=>add(l,k));
+  keys.filter(k=>k.endsWith('/opencode')&&k.startsWith('/private/')).forEach(k=>add('OpenCode · временные файлы',k));
+  note='Показаны найденные папки. В них могут быть переписки, рабочие копии и настройки. Некоторые строки входят в другие.';
+ } else if(mode===4){
+  historyRows.forEach((s,i)=>add(dt(s.t),'',s.v.free,historyRows[i-1]?.v.free,(s.daily?'По расписанию':'Вручную')+' · занято '+fmt(s.v.total-s.v.free)));
+  items.reverse();note='Изменение свободного места относительно предыдущего замера. Плюс означает, что места стало больше.';
+ } else if(mode===5){
+  note='Это сводка для разбора в приложении или для вставки в чат. Сравниваются два последних замера независимо от выбранной даты в таблице.';
+  if(!past)note='Это сводка первого замера. После второго в ней появится сравнение.';
+  $('#prompt').value=now.summary||'';
+ } else {
+  sorted(keys.filter(k=>(k+' '+(label(k)||'')).toLowerCase().includes(q))).slice(0,120).forEach(pathitem);
+  note='Первые 120 совпадений по размеру.';
+ }
+ $('#title').textContent=title;$('#note').textContent=note;
+ const mag=r=>mode===1&&Number.isFinite(r.delta)?Math.abs(r.delta):r.n||0;
+ let max=1;for(const it of items)max=Math.max(max,mag(it));
+ $('#rows').innerHTML=items.map(r=>{
+  if(r.section)return '<tr><th colspan="4">'+esc(r.section)+'</th></tr>';
+  const {l,k,n,delta,sub}=r,jump=k==='@Data'?'/':k;
+  const width=Math.min(100,mag(r)*100/max),bar=mode===1&&delta?(delta>0?'red':'good'):'bar';
+  return '<tr><td>'+(parents.has(jump)?'<button data-path="'+esc(jump)+'">'+esc(l)+' ›</button>':esc(l))+(sub?'<small>'+esc(sub)+'</small>':'')+'</td><td><span class="track"><i style="width:'+width+'%;background:var(--'+bar+')"></i></span></td><td>'+fmt(n)+'</td><td class="'+cls(mode===4?-delta:delta)+'">'+fmt(delta,true)+'</td></tr>';
+ }).join('')||'<tr><td colspan="4">'+empty+'</td></tr>';
+}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.tab)go(+b.dataset.tab);if(b.dataset.path)go(2,b.dataset.path)});
+$('#compare').onchange=e=>{past=historyRows[+e.target.value];show()};$('#q').oninput=show;
+if(!read(now,folder))folder='/';
+show();
+</script></html>

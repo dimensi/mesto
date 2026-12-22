@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+<key>CFBundleExecutable</key><string>Mesto</string>
+<key>CFBundleIdentifier</key><string>local.mesto.diskreport</string>
+<key>CFBundleName</key><string>Место</string>
+<key>CFBundleDisplayName</key><string>Место</string>
+<key>CFBundleIconFile</key><string>Mesto</string>
+<key>CFBundleShortVersionString</key><string>1.2</string>
+<key>CFBundleVersion</key><string>3</string>
+<key>CFBundleDevelopmentRegion</key><string>ru</string>
+<key>CFBundlePackageType</key><string>APPL</string>
+<key>LSMinimumSystemVersion</key><string>13.0</string>
+<key>LSApplicationCategoryType</key><string>public.app-category.utilities</string>
+<key>NSHighResolutionCapable</key><true/>
+<key>NSDocumentsFolderUsageDescription</key><string>Чтобы посчитать размеры в «Документах» для локального отчёта.</string>
+<key>NSDownloadsFolderUsageDescription</key><string>Чтобы посчитать размеры в «Загрузках» для локального отчёта.</string>
+<key>NSDesktopFolderUsageDescription</key><string>Чтобы посчитать размеры на рабочем столе для локального отчёта.</string>
+<key>NSNetworkVolumesUsageDescription</key><string>Сетевые диски не нужны для замера. Можно отказать.</string>
+<key>NSRemovableVolumesUsageDescription</key><string>Внешние диски не нужны для замера. Можно отказать.</string>
+</dict></plist>

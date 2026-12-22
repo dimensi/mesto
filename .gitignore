@@ -1,0 +1,10 @@
+.DS_Store
+/dist/
+build/
+*.dSYM/
+*.xcuserstate
+__pycache__/
+*.py[cod]
+.env
+*.p12
+*.mobileprovision
